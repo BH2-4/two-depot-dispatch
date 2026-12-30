@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>两仓最少拆几票 · 分仓交接台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sprites"></div>
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M2 11 17 3l6 3-15 8zm8 4 15-8 8 4-15 8Z" fill="#ffbd70"/>
+        <path d="m2 14 15 8v12L2 26Z" fill="#ff8138"/><path d="m19 22 15-8v12l-15 8Z" fill="#faac53"/>
+        <path d="m7 17 5 2.5V25l-5-2.5Z" fill="#fff2d0"/>
+      </svg>
+      <h1>分仓交接台</h1><span class="subbrand">两仓最少拆几票</span>
+    </div>
+    <div class="tools">
+      <span class="offline">本地模拟</span>
+      <button id="undo" data-action="undo" disabled>撤销</button>
+      <button data-action="reset" id="reset">重置</button>
+    </div>
+  </div>
+</nav>
+<noscript>请启用 JavaScript，再打开本地页面。</noscript>
+<div id="fatal" role="alert" hidden></div>
+<main id="desk" class="wrap" hidden>
+  <section class="work" aria-label="订单与双仓分配">
+    <div class="order-head">
+      <div><div class="ref"><span id="ref"></span><span>虚构订单</span></div>
+        <h2 id="customer"></h2></div>
+      <div class="time">
+        <div><label for="timeInput">发出时刻</label><span id="clockNote"></span></div>
+        <div class="timebox">
+          <button id="prev" data-action="prev" aria-label="减一分钟">−1 分钟</button>
+          <input id="timeInput" aria-label="发出时刻" type="text" inputmode="text" maxlength="5" spellcheck="false" autocomplete="off">
+          <button id="next" data-action="next" aria-label="加一分钟">+1 分钟</button>
+        </div>
+      </div>
+    </div>
+    <div class="demand" id="demand"></div>
+    <button id="jump" data-action="jump" aria-controls="slip"></button>
+    <div id="notice" role="status" hidden></div>
+    <div class="bench" id="bench"></div>
+    <div class="foot"><span>到点即停发 · 每仓限一包</span><span>可发余量 = 可发量 − 本单分配</span></div>
+  </section>
+  <aside id="slip" aria-label="方案与交接单"></aside>
+</main>
+<dialog id="compare" aria-labelledby="compareTitle">
+  <div class="modal-head"><h2 id="compareTitle">试算拆法</h2><button class="icon-btn" data-action="cancel" aria-label="关闭试算" id="close"></button></div>
+  <div class="modal-main">
+    <section id="comparison"></section>
+    <section class="variants"><div id="sortKey"></div><div id="choices"></div><div id="pages"></div></section>
+  </div>
+  <div class="modal-foot" id="compareActions"></div>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script src="data.js"></script>
+<script src="solver.js"></script>
+<script src="artwork.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
